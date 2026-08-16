@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="A small business listing on BiteScout">
+<rect width="640" height="480" fill="#23180F"/>
+<rect x="96" y="56" width="448" height="372" rx="26" fill="rgba(251,246,239,0.06)" stroke="rgba(251,246,239,0.14)"/>
+<rect x="120" y="80" width="400" height="150" rx="18" fill="#FF6B35" opacity="0.16"/>
+<circle cx="320" cy="150" r="34" fill="#FF6B35" opacity="0.30"/>
+<path transform="translate(320,150)" d="m-14 6 9-11 6 7 4-5 9 9z" fill="#FF6B35" opacity="0.75"/>
+<circle cx="303" cy="136" r="5.5" fill="#FF6B35" opacity="0.75"/>
+<rect x="140" y="100" width="86" height="26" rx="13" fill="#23180F" opacity="0.72"/>
+<circle cx="157" cy="113" r="4" fill="#6B7F4E"/>
+<text x="168" y="118" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" fill="#9DB37C" text-anchor="start" font-weight="400" letter-spacing="1.6">OPEN</text>
+<text x="120" y="268" font-family="Playfair Display, Georgia, serif" font-size="24" fill="#FBF6EF" text-anchor="start" font-weight="800" letter-spacing="0">Your business</text>
+<text x="120" y="292" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="rgba(251,246,239,0.55)" text-anchor="start" font-weight="400" letter-spacing="0">Your suburb  ·  $$</text>
+<path transform="translate(122,318) scale(0.95)" d="m0 -10 2.9 5.9 6.5 1-4.7 4.5 1.1 6.4-5.8-3.1-5.8 3.1 1.1-6.4-4.7-4.5 6.5-1z" fill="#FF6B35"/>
+<path transform="translate(144,318) scale(0.95)" d="m0 -10 2.9 5.9 6.5 1-4.7 4.5 1.1 6.4-5.8-3.1-5.8 3.1 1.1-6.4-4.7-4.5 6.5-1z" fill="#FF6B35"/>
+<path transform="translate(166,318) scale(0.95)" d="m0 -10 2.9 5.9 6.5 1-4.7 4.5 1.1 6.4-5.8-3.1-5.8 3.1 1.1-6.4-4.7-4.5 6.5-1z" fill="#FF6B35"/>
+<path transform="translate(188,318) scale(0.95)" d="m0 -10 2.9 5.9 6.5 1-4.7 4.5 1.1 6.4-5.8-3.1-5.8 3.1 1.1-6.4-4.7-4.5 6.5-1z" fill="#FF6B35"/>
+<path transform="translate(210,318) scale(0.95)" d="m0 -10 2.9 5.9 6.5 1-4.7 4.5 1.1 6.4-5.8-3.1-5.8 3.1 1.1-6.4-4.7-4.5 6.5-1z" fill="rgba(251,246,239,0.22)"/>
+<text x="232" y="323" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="rgba(251,246,239,0.55)" text-anchor="start" font-weight="400" letter-spacing="0">4.6</text>
+<rect x="120" y="348" width="400" height="26" rx="8" fill="#FBF6EF" opacity="0.05"/>
+<rect x="132" y="357" width="150" height="8" rx="4.0" fill="#FBF6EF" opacity="0.22"/>
+<rect x="478" y="357" width="30" height="8" rx="4.0" fill="#FF6B35" opacity="0.7"/>
+<rect x="120" y="382" width="400" height="26" rx="8" fill="#FBF6EF" opacity="0.05"/>
+<rect x="132" y="391" width="118" height="8" rx="4.0" fill="#FBF6EF" opacity="0.22"/>
+<rect x="478" y="391" width="30" height="8" rx="4.0" fill="#FF6B35" opacity="0.7"/>
+<text x="96" y="40" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" fill="rgba(251,246,239,0.35)" text-anchor="start" font-weight="400" letter-spacing="2">YOUR LISTING</text>
+</svg>
