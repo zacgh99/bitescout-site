@@ -1,0 +1,76 @@
+<svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of food spots at different distances from your suburb">
+  <defs>
+    <clipPath id="panelClip">
+      <rect x="0" y="0" width="560" height="560" rx="34"/>
+    </clipPath>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#FF6B35" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#FF6B35" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- panel -->
+  <rect x="0" y="0" width="560" height="560" rx="34" fill="#F4EDE3"/>
+
+  <g clip-path="url(#panelClip)">
+    <!-- park / green block -->
+    <path d="M18 372 L150 350 L206 424 L120 508 L18 486 Z" fill="#6B7F4E" opacity="0.14"/>
+    <!-- water / creek -->
+    <path d="M560 96 C482 118 470 168 496 214 C520 258 512 300 560 322"
+          fill="none" stroke="#6B7F4E" stroke-opacity="0.16" stroke-width="26" stroke-linecap="round"/>
+
+    <!-- street grid -->
+    <g stroke="#23180F" stroke-opacity="0.09" stroke-linecap="round">
+      <path d="M-20 150 H580" stroke-width="9"/>
+      <path d="M-20 300 H580" stroke-width="13"/>
+      <path d="M-20 446 H580" stroke-width="9"/>
+      <path d="M118 -20 V580" stroke-width="11"/>
+      <path d="M300 -20 V580" stroke-width="8"/>
+      <path d="M438 -20 V580" stroke-width="10"/>
+    </g>
+    <g stroke="#23180F" stroke-opacity="0.055" stroke-linecap="round" stroke-width="5">
+      <path d="M-20 74 H580"/>
+      <path d="M-20 224 H580"/>
+      <path d="M-20 372 H580"/>
+      <path d="M-20 520 H580"/>
+      <path d="M46 -20 V580"/>
+      <path d="M208 -20 V580"/>
+      <path d="M370 -20 V580"/>
+      <path d="M508 -20 V580"/>
+      <path d="M-30 -30 L590 590" stroke-opacity="0.03" stroke-width="9"/>
+    </g>
+  </g>
+
+  <!-- radius rings, centred on you -->
+  <circle cx="280" cy="280" r="150" fill="url(#coreGlow)"/>
+  <circle cx="280" cy="280" r="96"  fill="#FF6B35" fill-opacity="0.07" stroke="#FF6B35" stroke-opacity="0.34" stroke-width="1.5"/>
+  <circle cx="280" cy="280" r="168" fill="none" stroke="#FF6B35" stroke-opacity="0.26" stroke-width="1.5"/>
+  <circle cx="280" cy="280" r="238" fill="none" stroke="#FF6B35" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="5 9"/>
+
+  <!-- distance ticks on the rings -->
+  <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#B9A991" letter-spacing="1.4">
+    <text x="280" y="190" text-anchor="middle">5 KM</text>
+    <text x="280" y="118" text-anchor="middle">10 KM</text>
+  </g>
+
+  <!-- you -->
+  <circle cx="280" cy="280" r="17" fill="#FF6B35" fill-opacity="0.16"/>
+  <circle cx="280" cy="280" r="7.5" fill="#FF6B35"/>
+  <circle cx="280" cy="280" r="7.5" fill="none" stroke="#FBF6EF" stroke-width="2.5"/>
+  <text x="280" y="316" text-anchor="middle" font-family="IBM Plex Mono, monospace"
+        font-size="12.5" letter-spacing="2" fill="#8A7864">YOUR SUBURB</text>
+
+  <!-- spot pins -->
+  <g>
+    <circle cx="196" cy="212" r="6" fill="#FF6B35"/>
+    <circle cx="196" cy="212" r="6" fill="none" stroke="#FBF6EF" stroke-width="2"/>
+  </g>
+  <g>
+    <circle cx="392" cy="352" r="6" fill="#6B7F4E"/>
+    <circle cx="392" cy="352" r="6" fill="none" stroke="#FBF6EF" stroke-width="2"/>
+  </g>
+  <g>
+    <circle cx="452" cy="150" r="6" fill="#B98A2E"/>
+    <circle cx="452" cy="150" r="6" fill="none" stroke="#FBF6EF" stroke-width="2"/>
+  </g>
+</svg>
