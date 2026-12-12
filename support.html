@@ -166,6 +166,23 @@
 </div>
 </div>
 </section>
+<section class="section" id="enquiry"><div class="enquiry reveal"><div><div class="eyebrow">Contact support</div><h2>How can we <em>help?</em></h2><p>Send a message directly to BiteScout Support. Include any details that will help us understand your question.</p><p>Prefer email? <a href="mailto:bitescoutsupport@gmail.com">bitescoutsupport@gmail.com</a></p></div>
+<form id="enquiry-form" class="form-stack" action="https://formsubmit.co/bitescoutsupport@gmail.com" method="POST"><input type="hidden" name="_subject" value="New BiteScout support enquiry">
+<input type="hidden" name="_next" value="https://bitescout.co/support.html#enquiry-sent">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+
+<div class="field"><label for="sname">Your name</label><input id="sname" name="name" required autocomplete="name" maxlength="120"></div>
+<div class="field"><label for="semail">Your email</label><input id="semail" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="scategory">Enquiry type</label><select id="scategory" name="category" required style="padding:13px 15px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font:inherit"><option value="">Choose a category</option><option>General enquiry</option><option>Account issue</option><option>Business registration</option><option>Billing or Insider</option><option>Bug report</option><option>Feature suggestion</option></select></div>
+<div class="field"><label for="smessage">Message</label><textarea id="smessage" name="message" required maxlength="4000" rows="5"></textarea></div><p style="font-size:13px; margin:0;">Your enquiry is processed by <a href="https://formsubmit.co/" style="text-decoration:underline">FormSubmit</a> and emailed to BiteScout Support so we can respond. Please do not include passwords or payment details.</p><button class="btn btn-flame" type="submit">Send enquiry</button></form><div id="enquiry-sent" tabindex="-1" role="status" hidden style="padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--card);text-align:center"><div aria-hidden="true" style="font-size:42px;color:#387b46">✓</div><h3 style="font-size:28px;margin:12px 0">Enquiry sent!</h3><p>Thanks for getting in touch with BiteScout. We'll reply to the email address you provided.</p><button type="button" id="send-another" class="btn btn-line">Send another enquiry</button></div><script>
+(function(){
+ const form=document.getElementById('enquiry-form'), success=document.getElementById('enquiry-sent');
+ function show(){const sent=location.hash==='#enquiry-sent';form.hidden=sent;form.style.display=sent?'none':'';success.hidden=!sent;if(sent){success.focus({preventScroll:true});success.scrollIntoView({block:'center'});}}
+ document.getElementById('send-another').addEventListener('click',function(){history.replaceState(null,'',location.pathname+location.search);form.reset();show();form.querySelector('input:not([type=hidden]):not([hidden])').focus();});
+ window.addEventListener('hashchange',show);window.addEventListener('pageshow',show);show();
+})();
+</script></div></section>
 <section class="section" id="get">
 <div class="close-cta reveal">
 <div class="eyebrow centered">Get the app</div>

@@ -151,26 +151,39 @@
 <p>You can also email us directly at <a href="mailto:bitescoutsupport@gmail.com" style="color:var(--flame-deep); font-weight:600;">bitescoutsupport@gmail.com</a>.</p>
 <p style="font-size:14.5px; color:var(--ink-3);">Home kitchens, market stalls, food trucks and shopfronts are all welcome.</p>
 </div>
-<form class="form-stack" onsubmit="event.preventDefault(); this.querySelector('.form-done').hidden = false;">
+<form id="enquiry-form" class="form-stack" action="https://formsubmit.co/bitescoutsupport@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New BiteScout business enquiry">
+<input type="hidden" name="_next" value="https://bitescout.co/business.html#enquiry-sent">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+
 <div class="field">
 <label for="bname">Business name</label>
-<input id="bname" placeholder="What you trade as" required="" type="text"/>
+<input id="bname" name="business" placeholder="What you trade as" required="" type="text"/>
 </div>
 <div class="field">
 <label for="bsub">Suburb</label>
-<input id="bsub" placeholder="Greenacre, Hurstville, Bankstown..." required="" type="text"/>
+<input id="bsub" name="suburb" placeholder="Greenacre, Hurstville, Bankstown..." required="" type="text"/>
 </div>
 <div class="field">
 <label for="bmail">Your email</label>
-<input id="bmail" placeholder="you@yourbusiness.com.au" required="" type="email"/>
+<input id="bmail" name="email" placeholder="you@yourbusiness.com.au" required="" type="email"/>
 </div>
 <div class="field">
 <label for="babout">What do you make?</label>
-<textarea id="babout" placeholder="Tell us what you're known for."></textarea>
+<textarea id="babout" name="message" required maxlength="4000" placeholder="Tell us what you're known for."></textarea>
 </div>
+<p style="font-size:13px; margin:0;">Your enquiry is processed by <a href="https://formsubmit.co/" style="text-decoration:underline">FormSubmit</a> and emailed to BiteScout Support so we can respond. Please do not include passwords or payment details.</p>
 <button class="btn btn-flame" type="submit">Send enquiry</button>
-<p class="form-done" hidden="" style="font-size:14px; color:var(--pistachio); font-weight:600;">Thanks — email us at bitescoutsupport@gmail.com and we'll pick it up from there.</p>
-</form>
+
+</form><div id="enquiry-sent" tabindex="-1" role="status" hidden style="padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--card);text-align:center"><div aria-hidden="true" style="font-size:42px;color:#387b46">✓</div><h3 style="font-size:28px;margin:12px 0">Enquiry sent!</h3><p>Thanks for getting in touch with BiteScout. We'll reply to the email address you provided.</p><button type="button" id="send-another" class="btn btn-line">Send another enquiry</button></div><script>
+(function(){
+ const form=document.getElementById('enquiry-form'), success=document.getElementById('enquiry-sent');
+ function show(){const sent=location.hash==='#enquiry-sent';form.hidden=sent;form.style.display=sent?'none':'';success.hidden=!sent;if(sent){success.focus({preventScroll:true});success.scrollIntoView({block:'center'});}}
+ document.getElementById('send-another').addEventListener('click',function(){history.replaceState(null,'',location.pathname+location.search);form.reset();show();form.querySelector('input:not([type=hidden]):not([hidden])').focus();});
+ window.addEventListener('hashchange',show);window.addEventListener('pageshow',show);show();
+})();
+</script>
 </div>
 </section>
 <section class="section" id="get">
