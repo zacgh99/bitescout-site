@@ -131,3 +131,8 @@
   var hash = window.location.hash.replace('#', '');
   if (hash === 'owner' || hash === 'eater') show(hash);
 })();
+// Interactive, illustrative discovery preview (not live venue data).
+(function(){var buttons=document.querySelectorAll('[data-demo]'), result=document.querySelector('.demo-result');if(!result)return;var copy={all:['Explore your neighbourhood','Discover local food spots on the map'],trucks:['Find food trucks','Explore street food and mobile kitchens'],dessert:['Find dessert spots','Explore sweet treats and local bakers']};buttons.forEach(function(b){b.addEventListener('click',function(){buttons.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});result.querySelector('strong').textContent=copy[b.dataset.demo][0];result.querySelector('small').textContent=copy[b.dataset.demo][1];});});})();
+
+// Select a real app screenshot; no live venue data is loaded.
+(function(){var buttons=document.querySelectorAll('[data-screen]'),panels=document.querySelectorAll('[data-panel]');buttons.forEach(function(button){button.addEventListener('click',function(){buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});panels.forEach(function(p){p.hidden=p.dataset.panel!==button.dataset.screen;});});});})();
