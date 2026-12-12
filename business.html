@@ -153,7 +153,7 @@
 </div>
 <form id="enquiry-form" class="form-stack" action="https://formsubmit.co/bitescoutsupport@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="New BiteScout business enquiry">
-<input type="hidden" name="_next" value="https://bitescout.co/business.html#enquiry-sent">
+<input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
 
@@ -176,12 +176,29 @@
 <p style="font-size:13px; margin:0;">Your enquiry is processed by <a href="https://formsubmit.co/" style="text-decoration:underline">FormSubmit</a> and emailed to BiteScout Support so we can respond. Please do not include passwords or payment details.</p>
 <button class="btn btn-flame" type="submit">Send enquiry</button>
 
-</form><div id="enquiry-sent" tabindex="-1" role="status" hidden style="padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--card);text-align:center"><div aria-hidden="true" style="font-size:42px;color:#387b46">✓</div><h3 style="font-size:28px;margin:12px 0">Enquiry sent!</h3><p>Thanks for getting in touch with BiteScout. We'll reply to the email address you provided.</p><button type="button" id="send-another" class="btn btn-line">Send another enquiry</button></div><script>
+<p id="enquiry-status" role="status" aria-live="polite" style="font-size:14px;margin:0"></p></form><div id="enquiry-sent" tabindex="-1" role="status" hidden style="padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--card);text-align:center"><div aria-hidden="true" style="font-size:42px;color:#387b46">✓</div><h3 style="font-size:28px;margin:12px 0">Enquiry sent!</h3><p>Thanks for getting in touch with BiteScout. We'll reply to the email address you provided.</p><button type="button" id="send-another" class="btn btn-line">Send another enquiry</button></div><script>
 (function(){
  const form=document.getElementById('enquiry-form'), success=document.getElementById('enquiry-sent');
- function show(){const sent=location.hash==='#enquiry-sent';form.hidden=sent;form.style.display=sent?'none':'';success.hidden=!sent;if(sent){success.focus({preventScroll:true});success.scrollIntoView({block:'center'});}}
- document.getElementById('send-another').addEventListener('click',function(){history.replaceState(null,'',location.pathname+location.search);form.reset();show();form.querySelector('input:not([type=hidden]):not([hidden])').focus();});
- window.addEventListener('hashchange',show);window.addEventListener('pageshow',show);show();
+ const button=form.querySelector('button[type="submit"]'), status=document.getElementById('enquiry-status');
+ const original=button.textContent;
+ let busy=false;
+ form.addEventListener('submit',async function(event){
+   event.preventDefault(); if(busy || !form.reportValidity()) return;
+   busy=true; button.disabled=true; button.textContent='Sending…'; status.textContent='Sending your enquiry…';
+   try {
+     const response=await fetch(form.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{
+       method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
+       body:JSON.stringify(Object.fromEntries(new FormData(form)))
+     });
+     const data=await response.json();
+     if(!response.ok || (data.success!==true && data.success!=='true')) throw new Error('Submission not confirmed');
+     form.reset(); status.textContent=''; form.hidden=true; form.style.display='none'; success.hidden=false;
+     success.focus({preventScroll:true}); success.scrollIntoView({block:'center',behavior:'smooth'});
+   } catch(error){
+     status.textContent='We could not confirm your enquiry was sent. Please check your connection and try again, or email BiteScout Support directly.';
+   } finally {busy=false; button.disabled=false; button.textContent=original;}
+ });
+ document.getElementById('send-another').addEventListener('click',function(){success.hidden=true;form.hidden=false;form.style.display='';status.textContent='';form.querySelector('.field input').focus();});
 })();
 </script>
 </div>
